@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Python ATM</title>
+    <style>
+        body { font-family: Arial; text-align: center; background-color: #eef2f6; padding-top: 50px; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 350px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        input { padding: 10px; width: 85%; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 10px 20px; width: 92%; background-color: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        a { color: #2563eb; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>ATM Login</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">Login</button>
+        </form>
+        {% if error %}<p style="color: red;">{{ error }}</p>{% endif %}
+        <p><a href="/register">New User? Create Account</a></p>
+    </div>
+</body>    
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Valavan's Full-Stack Web ATM</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: #eef2f6; padding-top: 30px; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 420px; margin: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { color: #1e40af; margin-bottom: 5px; }
+        .balance { font-size: 24px; color: #059669; font-weight: bold; margin: 15px 0; }
+        input { padding: 10px; font-size: 16px; width: 80%; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 12px; }
+        .btn-group { display: flex; justify-content: center; gap: 10px; }
+        button { padding: 10px 20px; font-size: 15px; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-dep { background-color: #16a34a; }
+        .btn-with { background-color: #dc2626; }
+        .msg { margin-top: 15px; font-weight: bold; color: #b45309; }
+        table { width: 100%; margin-top: 25px; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background-color: #f8fafc; color: #475569; }
+    </style>
+</head>
+<body>
+    <div class="card">
+     <div style="text-align: right;"><a href="/logout" style="color: red; font-size: 14px; text-decoration: none;">Logout</a></div>
+        <h1>Welcome {{ user_name }}!</h1>
+        <div class="balance">Balance: Rs. {{ balance }}</div>
+
+        <form method="POST">
+            <input type="number" name="amount" placeholder="Enter amount (Rs.)" required min="1">
+            <div class="btn-group">
+                <button type="submit" name="action" value="deposit" class="btn-dep">+ Deposit</button>
+                <button type="submit" name="action" value="withdraw" class="btn-with">- Withdraw</button>
+            </div>
+        </form>
+
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #e2e8f0;">
+
+        <h3 style="color: #1e40af; margin-bottom: 10px;">Send Money (UPI Transfer)</h3>
+        <form method="POST">
+            <input type="text" name="receiver" placeholder="Receiver Username (e.g. gokul)" required>
+            <input type="number" name="amount" placeholder="Amount to Send (Rs.)" required min="1">
+            <button type="submit" name="action" value="transfer" style="background-color: #2563eb; width: 86%;">Send Money</button>
+        </form>
+
+        {% if message %}
+            <div class="msg">{{ message }}</div>
+        {% endif %}
+
+        <h3>Recent Transactions</h3>
+        <table>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date & Time</th>
+            </tr>
+            {% for row in history %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>Rs. {{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
